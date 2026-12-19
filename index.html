@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>作品集｜你的名字</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --border: rgba(148, 163, 184, 0.2);
+      --radius: 14px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --border: rgba(15, 23, 42, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(10px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 12px;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.95rem;
+    }
+
+    .nav-actions a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .nav-actions a:hover { color: var(--text); }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #06121f;
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    .hero {
+      padding: 72px 0 40px;
+    }
+
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      line-height: 1.15;
+    }
+
+    .hero p {
+      margin: 0 0 24px;
+      color: var(--muted);
+      max-width: 62ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    section { padding: 36px 0; }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .section-head h2 { margin: 0; font-size: 1.4rem; }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #06121f;
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .thumb {
+      height: 132px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #ffffff;
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+    }
+
+    .card h3 { margin: 0 0 6px; font-size: 1.1rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    dialog {
+      width: min(540px, calc(100vw - 32px));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+      padding: 22px;
+    }
+
+    dialog::backdrop { background: rgba(2, 6, 23, 0.7); }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 12px;
+    }
+
+    .modal-head h3 { margin: 0; }
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 10px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 28px 0 44px;
+      margin-top: 32px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">你的名字</a>
+      <div class="nav-actions">
+        <a href="#projects">作品</a>
+        <a href="#contact">聯絡</a>
+        <button id="themeToggle" type="button" aria-label="切換深淺色主題">淺色模式</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <h1>把想法變成能直接打開的作品</h1>
+      <p>
+        這裡是你的個人作品集單檔範本。只要把這份 <code>index.html</code> 上傳到 GitHub 並開啟 GitHub Pages，
+        就能用公開連結展示專案、說明與展示網址。
+      </p>
+      <div class="hero-actions">
+        <a class="btn-link primary" href="#projects" style="background: var(--accent); color: #06121f; border-color: transparent; font-weight: 600;">瀏覽作品</a>
+        <a class="btn-link" href="https://github.com/你的帳號" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-head">
+        <h2>精選作品</h2>
+        <div class="filters" id="filters"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section id="contact">
+      <div class="contact-box">
+        <div>
+          <h2 style="margin: 0 0 4px;">有合作或交流想法？</h2>
+          <p style="margin: 0; color: var(--muted);" id="emailText">hello@example.com</p>
+        </div>
+        <button class="primary" id="copyEmail" type="button">複製信箱</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="detailModal">
+    <div class="modal-head">
+      <h3 id="modalTitle"></h3>
+      <button id="closeModal" type="button">關閉</button>
+    </div>
+    <p id="modalDesc" style="color: var(--muted);"></p>
+    <p id="modalRole" style="font-size: 0.92rem;"></p>
+    <div style="display: flex; gap: 10px; margin-top: 16px;">
+      <a class="btn-link" id="modalDemo" target="_blank" rel="noopener noreferrer">開啟展示連結</a>
+      <a class="btn-link" id="modalRepo" target="_blank" rel="noopener noreferrer">查看原始碼</a>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast">已複製到剪貼簿</div>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> 你的名字 · 使用 GitHub Pages 託管
+    </div>
+  </footer>
+
+  <script>
+    const PROFILE = {
+      email: "hello@example.com"
+    };
+
+    const PROJECTS = [
+      {
+        title: "互動式複利計算機",
+        category: "Web",
+        gradient: "linear-gradient(135deg, #0284c7, #0ea5e9)",
+        summary: "即時調整本金、利率與定期定額，視覺化呈現資產成長曲線。",
+        role: "角色：全端開發 / UI 設計 · 年份：2026",
+        tags: ["HTML", "Chart", "UX"],
+        demo: "https://example.com",
+        repo: "https://github.com"
+      },
+      {
+        title: "品牌視覺規範手冊",
+        category: "Design",
+        gradient: "linear-gradient(135deg, #7c3aed, #db2777)",
+        summary: "整理字級、色彩系統、元件狀態與社群版型規範。",
+        role: "角色：視覺設計 · 年份：2026",
+        tags: ["Design System", "Typography"],
+        demo: "https://example.com",
+        repo: "https://github.com"
+      },
+      {
+        title: "自動化資料整理腳本",
+        category: "Tool",
+        gradient: "linear-gradient(135deg, #059669, #0d9488)",
+        summary: "批次清洗 CSV 報表並產生摘要統計，減少手動對帳時間。",
+        role: "角色：工具開發 · 年份：2025",
+        tags: ["Automation", "Data"],
+        demo: "https://example.com",
+        repo: "https://github.com"
+      }
+    ];
+
+    const categories = ["全部", ...new Set(PROJECTS.map((p) => p.category))];
+    let activeCategory = "全部";
+
+    const filtersEl = document.getElementById("filters");
+    const gridEl = document.getElementById("grid");
+    const modal = document.getElementById("detailModal");
+    const toast = document.getElementById("toast");
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    function renderFilters() {
+      filtersEl.innerHTML = "";
+      categories.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = cat;
+        btn.className = `filter-btn ${cat === activeCategory ? "active" : ""}`;
+        btn.addEventListener("click", () => {
+          activeCategory = cat;
+          renderFilters();
+          renderProjects();
+        });
+        filtersEl.appendChild(btn);
+      });
+    }
+
+    function renderProjects() {
+      const list = activeCategory === "全部"
+        ? PROJECTS
+        : PROJECTS.filter((p) => p.category === activeCategory);
+
+      gridEl.innerHTML = "";
+      list.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div>
+            <div class="thumb" style="background: ${item.gradient};">${item.category}</div>
+            <h3 style="margin-top: 14px;">${item.title}</h3>
+            <p>${item.summary}</p>
+            <div class="tags">${item.tags.map((t) => `<span class="tag">${t}</span>`).join("")}</div>
+          </div>
+          <div class="card-actions">
+            <button type="button" data-open>查看詳情</button>
+            <a class="btn-link" href="${item.demo}" target="_blank" rel="noopener noreferrer">展示連結</a>
+          </div>
+        `;
+        card.querySelector("[data-open]").addEventListener("click", () => openModal(item));
+        gridEl.appendChild(card);
+      });
+    }
+
+    function openModal(item) {
+      document.getElementById("modalTitle").textContent = item.title;
+      document.getElementById("modalDesc").textContent = item.summary;
+      document.getElementById("modalRole").textContent = item.role;
+      document.getElementById("modalDemo").href = item.demo;
+      document.getElementById("modalRepo").href = item.repo;
+      modal.showModal();
+    }
+
+    document.getElementById("closeModal").addEventListener("click", () => modal.close());
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.close();
+    });
+
+    const themeBtn = document.getElementById("themeToggle");
+    themeBtn.addEventListener("click", () => {
+      const isLight = document.documentElement.getAttribute("data-theme") === "light";
+      if (isLight) {
+        document.documentElement.removeAttribute("data-theme");
+        themeBtn.textContent = "淺色模式";
+      } else {
+        document.documentElement.setAttribute("data-theme", "light");
+        themeBtn.textContent = "深色模式";
+      }
+    });
+
+    document.getElementById("emailText").textContent = PROFILE.email;
+    document.getElementById("copyEmail").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(PROFILE.email);
+        showToast("已複製聯絡信箱");
+      } catch {
+        showToast("請手動複製：" + PROFILE.email);
+      }
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    renderFilters();
+    renderProjects();
+  </script>
+</body>
+</html>
